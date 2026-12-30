@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111827"><title>FMM27 Club Editor</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#111c2f;--panel2:#17243a;--line:#2b3a53;--txt:#e8eef8;--muted:#9eabc0;--accent:#62d6b1;--blue:#83b8ff;--warn:#f4c76b;--danger:#ff8b8b}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#0b1220,#101b2d 60%,#111827);color:var(--txt);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}button,input,select{font:inherit}button{border:1px solid var(--line);background:#1b2a42;color:var(--txt);border-radius:10px;padding:10px 13px;cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--accent);border-color:var(--accent);color:#052319;font-weight:800}.subtle{background:#142139}.danger{border-color:#69404b;color:#ffb3b3}.wrap{max-width:1500px;margin:auto;padding:18px}.hero{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.brand{display:flex;gap:12px;align-items:center}.logo{width:64px;height:64px;min-width:64px;border-radius:18px;display:grid;place-items:center;background:#183b43;color:var(--accent);font-size:36px}.hero h1{font-size:21px;line-height:1.15;margin:0}.hero p{margin:4px 0 0;color:var(--muted);font-size:12px}.pill{border:1px solid #285f51;color:var(--accent);border-radius:99px;padding:5px 10px;font-size:11px;font-weight:700;white-space:nowrap}.panel{background:rgba(17,28,47,.96);border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:14px;box-shadow:0 10px 28px #0002}.uploadrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.uploadbox{display:flex;gap:12px;align-items:center;flex:1;min-width:230px}.fileicon{width:40px;height:40px;border-radius:12px;background:#1d304a;display:grid;place-items:center;font-size:20px}.uploadbox strong{display:block}.muted{color:var(--muted)}.small{font-size:12px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:13px}.stat{background:#0c1729;border:1px solid #253650;border-radius:12px;padding:10px}.stat b{font-size:19px;display:block}.stat span{font-size:11px;color:var(--muted)}.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.toolbar input,.toolbar select,.field input,.field select,.bulk input,.bulk select{background:#0b1729;color:var(--txt);border:1px solid var(--line);border-radius:9px;padding:10px;min-width:0}.search{flex:1;min-width:170px}.filterbackdrop{position:fixed;inset:0;z-index:50;background:#020817cc;display:flex;align-items:center;justify-content:center;padding:16px}.filtermodal{width:min(100%,520px);max-height:85vh;overflow:auto;background:#111c2f;border:1px solid #3a4d69;border-radius:18px;padding:16px;box-shadow:0 24px 70px #000b}.filtermodalhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.filtermodalhead h3{margin:0;font-size:17px}.filtergrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.filterfield label{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}.filterfield input,.filterfield select{width:100%;background:#0b1729;color:var(--txt);border:1px solid var(--line);border-radius:9px;padding:11px;min-width:0}.filteractions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px}.filterhint{font-size:11px;color:var(--muted);margin-top:10px}@media(max-width:420px){.filtergrid{grid-template-columns:1fr}}.statusline{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:12px 0 8px;color:var(--muted);font-size:12px}.tablewrap{overflow:auto;max-height:55vh;border:1px solid var(--line);border-radius:11px}table{border-collapse:collapse;width:100%;min-width:900px;font-size:12px}th{position:sticky;top:0;background:#1a2a42;color:#c9d7ea;text-align:left;z-index:1}td,th{padding:9px 10px;border-bottom:1px solid #253650;white-space:nowrap}tbody tr{cursor:pointer}tbody tr:hover{background:#1b2c45}tbody tr.active{background:#193b3e}tbody tr.readonly{cursor:default;opacity:.78}.clubname{font-weight:700;color:#f1f5fb}.tag{font-size:10px;border:1px solid #354963;border-radius:6px;padding:2px 5px;color:#bfcee3}.editgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.field label{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}.field input,.field select{width:100%}.field small{display:block;color:#8293ab;font-size:10px;margin-top:4px}.edithead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}.edithead h2{font-size:17px;margin:0}.edithead p{margin:4px 0 0;color:var(--muted);font-size:12px}.note{border:1px solid #65552e;background:#2a2417;color:#f6d995;border-radius:10px;padding:10px;font-size:12px;margin-top:12px}.editactions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.bulk{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.bulk select{min-width:145px}.bulk input{width:130px}.footer{color:#7f8fa8;font-size:11px;text-align:center;padding:12px}.swapresults{margin-top:7px;border:1px solid var(--line);border-radius:10px;overflow:hidden;max-height:230px;overflow-y:auto;background:#0b1729}.swapresult{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #253650;border-radius:0;background:transparent;padding:10px 12px}.swapresult:last-child{border-bottom:0}.swapresult:hover{background:#1b2c45}.swapchosen{margin-top:8px;padding:10px;border:1px solid #285f51;background:#102c2c;border-radius:10px}.swapchosen strong{color:var(--accent)}.alwaysgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}.uploadhint{font-size:12px;color:var(--muted);margin-top:5px}.alwaysfield{background:#0c1729;border:1px solid #253650;border-radius:10px;padding:10px;min-height:76px}.alwaysfield label{display:block;color:var(--muted);font-size:11px;margin-bottom:6px}.alwaysfield small{display:block;color:#8293ab;font-size:10px;margin-top:5px}.alwaysfile{background:#0c1729;border:1px solid #253650;border-radius:12px;padding:11px}.alwaysfile strong{display:block;margin-bottom:5px}.alwaysfile input{width:100%;font-size:12px;color:var(--muted)}.alwaysbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}.toggle{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;background:#1b2a42;padding:7px 12px;min-width:120px;justify-content:center;font-weight:800}.toggle .dot{width:11px;height:11px;border-radius:50%;background:#7b8798}.toggle.on{border-color:#2b806a;background:#123b32;color:#caffed}.toggle.on .dot{background:#62d6b1}.toggle:disabled{opacity:.45;cursor:not-allowed}.hidden{display:none!important}.check{width:16px;height:16px;accent-color:var(--accent)}.hex{font:11px ui-monospace,monospace;color:var(--blue)}.preview{margin-top:14px;border:1px solid #36506d;border-radius:12px;padding:12px;background:#0d1a2c}.preview h3,.history h3{font-size:14px;margin:0 0 8px}.diffrow{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #263750;font-size:12px}.diffrow:last-child{border-bottom:0}.oldval{color:#ffb3b3}.newval{color:var(--accent);font-weight:700}.emptydiff{color:var(--muted);font-size:12px}.historyitem{padding:10px 0;border-bottom:1px solid #263750}.historyitem:last-child{border-bottom:0}.historyitem strong{display:block;font-size:12px}.historyitem .small{margin-top:3px}.toast{position:fixed;z-index:20;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#123b32;border:1px solid #2b806a;color:#caffed;padding:12px 16px;border-radius:12px;box-shadow:0 10px 35px #0008;transition:.22s;max-width:calc(100vw - 28px);font-weight:700}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:700px){.alwaysgrid{grid-template-columns:1fr}.wrap{padding:12px}.hero h1{font-size:18px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.editgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.tablewrap{max-height:48vh}.panel{padding:12px}.hero{align-items:flex-start}.pill{margin-top:4px}}
+@media(max-width:410px){.editgrid{grid-template-columns:1fr}.hero{flex-direction:column}}
+</style></head>
+<body><div class="wrap">
+<header class="hero"><div class="brand"><div class="logo">⚽</div><div><h1>FMM27 Club Editor</h1><p>Database Editor • club.dat • DB 2708</p></div></div><span class="pill">WEB EDITOR · V1.0 BETA</span></header>
+<section class="panel">
+ <div class="uploadrow"><div class="uploadbox"><div class="fileicon">📂</div><div><strong>Buka database FMM27</strong><div class="muted small" id="fileLabel">Pilih club.dat dan dua file Always Load sekaligus. File diproses lokal di perangkat.</div></div></div>
+ <input type="file" id="fileInput" accept=".dat,application/octet-stream" class="hidden" multiple><button class="primary" id="openBtn">Pilih file database</button><button id="downloadBtn" disabled>Unduh club.dat</button><button class="danger" id="resetBtn" disabled>Reset perubahan</button></div>
+ <div class="uploadhint" id="uploadStatus">Pilih 3 file: club.dat, clubs_to_always_load_male.dat, dan clubs_to_always_load_female.dat.</div>
+ <div class="alwaysbar"><button id="downloadMaleBtn" disabled>Unduh file Male</button><button id="downloadFemaleBtn" disabled>Unduh file Female</button><span class="muted small" id="alwaysStatus">Menunggu kedua file Always Load.</span></div>
+ <div class="stats"><div class="stat"><b id="clubCount">—</b><span>Record terdeteksi</span></div><div class="stat"><b id="editableCount">—</b><span>Dapat diedit</span></div><div class="stat"><b id="readonlyCount">—</b><span>Baca saja</span></div><div class="stat"><b id="changedCount">0</b><span>Record diubah</span></div><div class="stat"><b id="fileSize">—</b><span>Ukuran file</span></div><div class="stat"><b id="dbStatus">Menunggu</b><span>Validasi header</span></div></div>
+</section>
+<section class="panel hidden" id="listPanel">
+ <div class="toolbar"><input class="search" id="search" placeholder="Cari nama klub / UID…"><button id="filterOpenBtn" class="subtle" type="button">☷ Filter <span id="filterCount" class="tag">0 aktif</span></button><button id="selectVisible">Pilih yang tampil</button><button id="clearSelection">Hapus pilihan</button></div>
+ <div id="filterBackdrop" class="filterbackdrop hidden"><div class="filtermodal" role="dialog" aria-modal="true" aria-labelledby="filterTitle"><div class="filtermodalhead"><h3 id="filterTitle">Filter klub</h3><button id="filterCloseBtn" type="button" aria-label="Tutup">✕</button></div><div class="filtergrid"><div class="filterfield"><label>Nation ID</label><input id="nationFilter" type="text" list="nationChoices" placeholder="Cari negara..."></div><div class="filterfield"><label>Base ID</label><input id="baseFilter" type="text" list="nationChoices" placeholder="Cari negara..."></div><div class="filterfield"><label>League ID</label><input id="leagueFilter" type="number" placeholder="Semua"></div><div class="filterfield"><label>Gender</label><select id="genderFilter"><option value="">Semua</option><option value="Male">Male</option><option value="Female">Female</option></select></div><div class="filterfield"><label>Status klub</label><select id="statusFilter"><option value="">Semua</option><option value="0">National Team · Baca saja</option><option value="1">Professional</option><option value="2">Semi-professional</option><option value="3">Amateur</option></select></div></div><div class="filterhint">Hasil tabel diperbarui otomatis saat filter diubah.</div><div class="filteractions"><button id="filterResetBtn" type="button" class="danger">Reset filter</button><button id="filterApplyBtn" type="button" class="primary">Terapkan</button></div></div></div>
+ <div class="statusline"><span id="shownCount">0 klub ditampilkan</span><span id="selectionCount">0 dipilih</span></div>
+ <div class="tablewrap"><table><thead><tr><th><input type="checkbox" id="allBox" class="check"></th><th>Club / UID</th><th>Base ID</th><th>Nation ID</th><th>Training</th><th>Youth</th><th>Status</th><th>League ID</th><th>Reputasi</th></tr></thead><tbody id="clubRows"></tbody></table></div>
+ <div class="small muted" style="margin-top:8px">Record berlabel BACA SAJA tetap bisa dicari, tetapi field-nya belum tervalidasi sehingga tidak dapat diedit atau di-swap. League ID 65535 (0xFFFF) berarti belum terdaftar ke liga.</div>
+</section>
+<section class="panel hidden" id="swapPanel">
+ <div class="edithead"><div><h2>Swap Liga antar klub</h2><p>Menukar Base ID dan League ID. Nation ID masing-masing klub tetap.</p></div><span class="tag">SWAP</span></div>
+ <div class="field"><label>Cari klub yang ingin digantikan</label><input id="swapSearch" type="search" placeholder="Ketik nama klub, contoh: Manchester United" autocomplete="off"><div id="swapResults" class="swapresults hidden"></div><div id="swapChosen" class="swapchosen hidden"></div><small id="swapPreview">Pilih klub pertama dari daftar klub, lalu cari klub penggantinya di sini.</small></div>
+ <div class="editactions"><button class="primary" id="swapLeagueBtn" disabled>⇄ Tukar Liga</button><button id="clearSwapTarget" class="subtle" type="button">Ganti pilihan</button></div>
+ <div class="small muted" style="margin-top:8px">Yang ditukar hanya Base ID dan League ID (masing-masing 2 byte). Nation ID, fasilitas, status, dan data lainnya tetap.</div>
+</section>
+<section class="panel hidden" id="editPanel">
+ <div class="edithead"><div><h2 id="editTitle">Edit klub</h2><p id="editMeta">Pilih klub dari tabel.</p></div><span class="tag" id="editOffset">OFFSET —</span></div>
+ <div class="editgrid">
+  <div class="alwaysfield"><label>Always Load · <span id="clubGender">Gender klub: —</span></label><button type="button" class="toggle" id="alwaysToggle" disabled><span class="dot"></span><span id="alwaysToggleText">OFF</span></button><small>Jika ON, klub selalu ditampilkan.</small><small id="alwaysInfo">Pilih kedua file Always Load terlebih dahulu.</small></div>
+  <div class="field"><label>Base ID</label><input type="text" id="fBase" list="nationChoices" placeholder="Ketik nama negara..."><small id="hBase"></small></div>
+  <div class="field"><label>Nation ID (Academy)</label><input type="text" id="fNation" list="nationChoices" placeholder="Ketik nama negara..."><small id="hNation"></small></div>
+  <div class="field"><label>Training Facilities</label><input type="number" id="fTraining" min="1" max="20" step="1" required><small>Skala fasilitas: 1–20</small></div>
+  <div class="field"><label>Youth Facilities</label><input type="number" id="fYouth" min="1" max="20" step="1" required><small>Skala fasilitas: 1–20</small></div>
+  <div class="field"><label>Reputasi klub</label><input type="number" id="fReputation" min="0" max="10000" step="1" required><small id="hReputation">BETA / UJI COBA: hasil pembacaan bisa keliru. Periksa manual sebelum mengubah.</small></div>
+  <div class="field"><label>Status klub</label><select id="fStatus"><option value="1">Professional</option><option value="2">Semi-professional</option><option value="3">Amateur</option></select><small>Status timnas dikunci; klub biasa hanya dapat memakai status 1–3.</small></div>
+ </div>
+ <div class="note" style="border-color:#8a6426;background:#332817;color:#ffe0a3;margin:12px 0"><strong>⚠️ FITUR REPUTASI MASIH BETA / UJI COBA</strong><br>Pemetaan byte peringkat terakhir dan reputasi belum akurat untuk semua klub. Nilai yang tampil bisa salah atau tidak sesuai data sebenarnya (contoh: Persija Jakarta). Jangan langsung percaya pada angka yang terbaca. Cocokkan dengan data acuan terlebih dahulu sebelum mengedit reputasi. Simpan backup database asli.</div>
+ <div class="preview" id="changePreview"><h3>🔎 Pratinjau perubahan</h3><div id="previewRows" class="emptydiff">Ubah nilai di atas untuk melihat perubahan sebelum diterapkan.</div></div>
+ <div class="editactions"><button class="primary" id="saveEdit">Terapkan perubahan klub</button><button id="copyUid">Salin UID</button></div>
+ <div class="note"><strong>League ID tidak diedit secara manual.</strong> Nilai League ID hanya berubah saat kamu menggunakan fitur Swap Base ID + League ID. Fitur reputasi masih dalam tahap beta; posisi byte untuk sebagian klub belum terpetakan dengan benar. Selalu verifikasi nilai sebelum menerapkan perubahan.</div>
+</section>
+<section class="panel hidden" id="bulkPanel">
+ <div class="edithead"><div><h2>Edit massal klub terpilih</h2><p>Gunakan untuk menaikkan fasilitas atau mengganti Base ID / Nation ID beberapa klub sekaligus.</p></div></div>
+ <div class="bulk"><select id="bulkField"><option value="training">Training Facilities</option><option value="youth">Youth Facilities</option><option value="base">Base ID</option><option value="nation">Nation ID</option><option value="status">Status klub</option></select><input type="number" id="bulkValue" placeholder="Nilai baru"><button class="primary" id="applyBulk">Terapkan ke pilihan</button></div>
+ <div class="small muted" style="margin-top:8px">Training / Youth: 1–20. Base ID / Nation ID: 0–255. Status klub: 1–3; status 0 tidak dapat diterapkan.</div>
+</section>
+<section class="panel history hidden" id="historyPanel"><div class="edithead"><div><h3>🕘 Riwayat perubahan</h3><p class="muted small">Daftar perubahan yang sudah diterapkan pada sesi ini.</p></div><button id="clearHistory" class="subtle">Hapus riwayat</button></div><div id="historyRows" class="emptydiff">Belum ada perubahan.</div></section>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div class="footer">FMM27 Club Editor v1.0 BETA · Created By Fikz · File diproses di perangkat, bukan diunggah ke server. Selalu simpan backup database asli.</div>
+</div>
+<script>
+(()=>{
+'use strict';
+const NATION_NAMES={"0":"Algeria","1":"Angola","2":"Benin","3":"Botswana","4":"Burkina Faso","5":"Burundi","6":"Cameroon","7":"Cape Verde","8":"Central African Rep.","9":"Chad","10":"Djibouti","11":"Egypt","12":"Eq. Guinea","13":"Ethiopia","14":"Gabon","15":"The Gambia","16":"Ghana","17":"Guinea","18":"Guinea-Bissau","19":"Ivory Coast","20":"Kenya","21":"Lesotho","22":"Liberia","23":"Libya","24":"Madagascar","25":"Malawi","26":"Mali","27":"Mauritania","28":"Mauritius","29":"Morocco","30":"Mozambique","31":"Namibia","32":"Niger","33":"Nigeria","34":"Rwanda","36":"Senegal","37":"Seychelles","38":"Sierra Leone","39":"Somalia","40":"South Africa","41":"Sudan","42":"Eswatini","43":"Tanzania","44":"Congo","45":"Togo","46":"Tunisia","47":"Uganda","48":"DR Congo","49":"Zambia","50":"Zimbabwe","51":"Afghanistan","52":"Bahrain","53":"Bangladesh","54":"Brunei","55":"China","56":"Hong Kong (China PR)","57":"India","58":"Indonesia","59":"Iran","60":"Iraq","61":"Japan","62":"Jordan","63":"Cambodia","64":"Kazakhstan","65":"Kuwait","66":"Kyrgyzstan","67":"Laos","68":"Lebanon","69":"Macau (China PR)","70":"Malaysia","71":"Maldives","72":"Myanmar","73":"Nepal","74":"North Korea","75":"Oman","76":"Pakistan","77":"Qatar","78":"Saudi Arabia","79":"Singapore","80":"South Korea","81":"Sri Lanka","82":"Syria","83":"Chinese Taipei (China PR)","84":"Tajikistan","85":"Thailand","86":"Philippines","87":"Turkmenistan","88":"U.A.E.","89":"Uzbekistan","90":"Vietnam","91":"Yemen","92":"Antigua & Barbuda","93":"Aruba","94":"Barbados","95":"Belize","96":"Bermuda","97":"Canada","98":"Cayman Islands","99":"Costa Rica","100":"Cuba","101":"Dominica","102":"El Salvador","103":"Grenada","104":"Guatemala","105":"Guyana","106":"Haiti","107":"Honduras","108":"Jamaica","109":"Mexico","111":"Nicaragua","112":"Panama","113":"Puerto Rico","114":"St Lucia","115":"St Kitts & Nevis","116":"St Vincent","117":"Suriname","118":"Bahamas","119":"Trinidad & Tobago","120":"U.S.A.","121":"C.I.S.","122":"Czechoslovakia","123":"E. Germany","124":"U.S.S.R.","125":"W. Germany","126":"Albania","127":"Andorra","128":"Armenia","129":"Austria","130":"Azerbaijan","131":"Belgium","132":"Belarus","133":"Bosnia & Herzegovina","134":"Bulgaria","135":"Croatia","136":"Cyprus","137":"Czechia","138":"Denmark","139":"England","140":"Estonia","141":"Faroe Islands","142":"Finland","143":"France","144":"Georgia","145":"Germany","146":"Greece","147":"Hungary","148":"Iceland","149":"Israel","150":"Italy","151":"Latvia","152":"Liechtenstein","153":"Lithuania","154":"Luxembourg","155":"North Macedonia","156":"Malta","157":"Moldova","158":"Netherlands","159":"N.Ireland","160":"Norway","161":"Poland","162":"Portugal","163":"Ireland","164":"Romania","165":"Russia","166":"San Marino","167":"Scotland","168":"Slovakia","169":"Slovenia","170":"Spain","171":"Sweden","172":"Switzerland","174":"Ukraine","175":"Wales","176":"Serbia","177":"Australia","178":"Cook Islands","179":"Fiji","180":"New Zealand","181":"Papua New Guinea","182":"Solomon Islands","183":"Tahiti","184":"Tonga","185":"Vanuatu","186":"Samoa","187":"Argentina","188":"Bolivia","189":"Brazil","190":"Chile","191":"Colombia","192":"Ecuador","193":"Paraguay","194":"Peru","195":"Uruguay","196":"Venezuela","197":"Palestine","198":"Tamil Indian","199":"Zaire","200":"Pays Basque","201":"American Samoa","202":"Mongolia","203":"Guam","204":"Eritrea","205":"Anguilla","206":"British Virgin Is.","207":"Montserrat","208":"US Virgin Is.","209":"Turks & Caicos Is.","210":"New Caledonia","211":"Bhutan","212":"Dominican Republic","213":"Great Britain","214":"South Yemen","215":"Kiribati","216":"Gibraltar","217":"Bonaire","218":"Crimea","219":"Kosovo","220":"United Kingdom","221":"SEA Chinese","222":"Singh Indian","223":"Borneo Malay","224":"West Malay","225":"French Guiana","226":"Guadeloupe","227":"Martinique","228":"Sint Maarten","229":"St Martin","231":"Mayotte","232":"Wallis & Futuna","233":"St Pierre & Miquelon","234":"Comoros","235":"South Vietnam","236":"East Timor","237":"Burma","238":"Monaco","239":"Zanzibar","240":"South Sudan","241":"Upper Volta","242":"Micronesia","243":"Northern Mariana","244":"Tuvalu","245":"United Arab Republic","246":"Ireland (Pre-1922)","247":"Montenegro","248":"Yugoslavia","250":"Netherlands Antilles"};
+function nationName(id){return NATION_NAMES[String(id)]||`Unknown / unused (${id})`}
+function nationHex(id){return Number(id).toString(16).toUpperCase().padStart(2,'0')+' 00'}
+function nationOptions(selected=''){return Object.entries(NATION_NAMES).map(([id,name])=>`<option value="${id}" ${String(id)===String(selected)?'selected':''}>${id} · ${name} (${Number(id).toString(16).toUpperCase().padStart(2,'0')} 00)</option>`).join('')}
+function nationIdFromInput(value){const raw=String(value??'').trim();if(raw==='')return NaN;if(/^\d+$/.test(raw)){const n=Number(raw);return n>=0&&n<=255?n:NaN}const found=Object.entries(NATION_NAMES).find(([id,name])=>name.toLowerCase()===raw.toLowerCase());return found?Number(found[0]):NaN}
+function nationDatalist(){return Object.entries(NATION_NAMES).map(([id,name])=>`<option value="${esc(name)}">${id} · ${nationHex(id)}</option>`).join('')}
+const $=id=>document.getElementById(id);let bytes=null,original=null,clubs=[],selected=new Set(),current=null,swapTargetUid=null,filename='club.dat',history=[];
+let alwaysMale=null,alwaysFemale=null,originalAlwaysMale=null,originalAlwaysFemale=null,maleName='clubs_to_always_load_male.dat',femaleName='clubs_to_always_load_female.dat';
+document.body.insertAdjacentHTML('beforeend',`<datalist id="nationChoices">${nationDatalist()}</datalist>`);
+const te=new TextDecoder('utf-8',{fatal:true});
+function u32(a,p){return (a[p]|(a[p+1]<<8)|(a[p+2]<<16)|(a[p+3]<<24))>>>0}
+function u16(a,p){return a[p]|(a[p+1]<<8)}
+function put16(a,p,v){a[p]=v&255;a[p+1]=(v>>>8)&255}
+function okText(a,p,n){try{const s=te.decode(a.subarray(p,p+n));if(/[\u0000-\u001f]/.test(s))return null;return s}catch{return null}}
+function readStrings(a,st){
+ let p=st+4,strings=[];
+ for(let k=0;k<7;k++){
+  if(p+4>a.length)break;
+  const n=u32(a,p);if(n>100)break;
+  if(n===0){p+=4;if(p<a.length&&(a[p]===255||a[p]===0))p++;strings.push('')}
+  else{if(p+4+n>=a.length)break;const value=okText(a,p+4,n);if(value===null)break;strings.push(value);p+=4+n;if(p<a.length&&(a[p]===255||a[p]===0))p++}
+ }
+ return strings;
+}
+function detectGender(name){
+ const n=String(name||'').toLowerCase();
+ // Penanda umum nama tim wanita di database FMM.
+ const female=/(women|woman|ladies|girls|girl|female|feminino|femenino|feminin|\bputri\b|\bwanita\b|\bwfc\b)/i.test(n);
+ return female?'Female':'Male';
+}
+function parseAt(a,st){
+ const uid=u32(a,st);if(!uid)return null;
+ let p=st+4,strings=[],best=null;
+ for(let k=0;k<7;k++){
+  if(p+4>a.length)break;const n=u32(a,p);if(n>100)break;
+  if(n===0){p+=4;if(p<a.length&&(a[p]===255||a[p]===0))p++;strings.push('')}
+  else{if(p+4+n>=a.length)break;const value=okText(a,p+4,n);if(value===null)break;strings.push(value);p+=4+n;if(p<a.length&&(a[p]===255||a[p]===0))p++}
+  for(let pad=0;pad<=4;pad++){
+   const q=p+pad;if(q+250>=a.length)continue;
+   const base=u16(a,q),nation=u16(a,q+2),status=a[q+148],training=a[q+149],youth=a[q+150],league=u16(a,q+158),lastPosition=a[q+248],reputation=u16(a,q+249);
+   if(base<=255&&nation<=255&&status<=3&&training>=1&&training<=20&&youth>=1&&youth<=20&&(league<=2000||league===65535)&&strings.length>=2){
+    const cand={field:q,strings:[...strings],base,nation,status,training,youth,league,lastPosition,reputation,reputationValid:lastPosition<=50&&reputation<=10000};
+    if(!best||(cand.reputationValid&&!best.reputationValid)||(cand.reputationValid===best.reputationValid&&(cand.strings.length>best.strings.length||(cand.strings.length===best.strings.length&&cand.field<best.field))))best=cand;
+   }
+  }
+ }
+ return best?{uid,offset:st,...best,gender:detectGender(best.strings[0]),editable:true,initial:{base:best.base,nation:best.nation,status:best.status,training:best.training,youth:best.youth,league:best.league,reputation:best.reputation}}:null;
+}
+let dbStats={expected:0,detected:0,editable:0,readonly:0};
+function parseFile(a){
+ const found=[];dbStats={expected:u32(a,8),detected:0,editable:0,readonly:0};
+ for(let p=16;p+12<a.length;p++){
+  if(a[p-4]!==255||a[p-3]!==255||a[p-2]!==255||a[p-1]!==255)continue;
+  const uid=u32(a,p),nameLength=u32(a,p+4);
+  if(!uid||nameLength<1||nameLength>100||p+8+nameLength>=a.length||okText(a,p+8,nameLength)===null)continue;
+  const rec=parseAt(a,p);
+  if(rec){found.push(rec);dbStats.editable++}
+  else{
+   const strings=readStrings(a,p);
+   found.push({uid,offset:p,strings,field:null,base:null,nation:null,status:null,training:null,youth:null,league:null,editable:false,isNationalTeam:true,initial:{}});
+   dbStats.readonly++;
+  }
+ }
+ dbStats.detected=found.length;
+ found.sort((x,y)=>x.offset-y.offset);
+ return found;
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function statusName(v){return ({1:'Professional',2:'Semi-professional',3:'Amateur'})[v]??'Status tidak dikenal'}
+function hx(v){return '0x'+Number(v).toString(16).toUpperCase().padStart(4,'0')}
+function changed(r){return r.editable&&Object.keys(r.initial).some(k=>r[k]!==r.initial[k])}
+function nationFilterMatches(value,id){
+ const q=String(value||'').trim().toLowerCase();if(!q)return true;
+ const name=(NATION_NAMES[String(id)]||'').toLowerCase();
+ const exactId=/^\d+$/.test(q)?Number(q):null;
+ return (exactId!==null&&id===exactId)||name.includes(q);
+}
+function filteredRows(){
+ const q=$('search').value.trim().toLowerCase(),nf=$('nationFilter').value,bf=$('baseFilter').value,lf=$('leagueFilter').value,sf=$('statusFilter').value,gf=$('genderFilter').value;
+ return clubs.filter(r=>{const s=(r.strings.join(' ')+' '+r.uid).toLowerCase();return (!q||s.includes(q))&&nationFilterMatches(nf,r.nation)&&nationFilterMatches(bf,r.base)&&(lf===''||r.league===+lf)&&(sf===''||(sf==='0'?!!r.isNationalTeam:r.status===+sf))&&(gf===''||r.gender===gf)});
+}
+function render(){
+ if(!clubs.length)return;const rows=filteredRows(),shown=rows.slice(0,1200);
+ $('clubRows').innerHTML=shown.map(r=>`<tr data-uid="${r.uid}" class="${current&&current.uid===r.uid?'active':''} ${r.editable?'':'readonly'}"><td><input class="check rowcheck" type="checkbox" data-uid="${r.uid}" ${selected.has(r.uid)?'checked':''} ${r.editable?'':'disabled'}></td><td><span class="clubname">${esc(r.strings[0]||'(tanpa nama)')}</span><br><span class="muted">${esc(r.strings[1]||'')} · UID ${r.uid}</span>${r.editable?` <span class="tag">${r.gender}</span>`:' <span class="tag">TIMNAS · BACA SAJA</span>'}${changed(r)?' <span class="tag">edited</span>':''}</td><td>${r.base===null?'—':`${esc(nationName(r.base))} <span class="hex">${r.base} · ${nationHex(r.base)}</span>`}</td><td>${r.nation===null?'—':`${esc(nationName(r.nation))} <span class="hex">${r.nation} · ${nationHex(r.nation)}</span>`}</td><td>${r.training===null?'—':r.training+'/20'}</td><td>${r.youth===null?'—':r.youth+'/20'}</td><td>${r.isNationalTeam?'National Team':r.status===null?'—':esc(r.status===0?'Status 0 · Terkunci':statusName(r.status))}</td><td>${r.league===null?'—':`${r.league} <span class="hex">${hx(r.league)}</span>`}</td><td>${r.reputationValid?r.reputation.toLocaleString('id-ID'):'—'}</td></tr>`).join('');
+ $('shownCount').textContent=`${rows.length.toLocaleString('id-ID')} record cocok${rows.length>1200?' (1.200 baris pertama ditampilkan; gunakan pencarian/filter)':''}`;
+ $('selectionCount').textContent=selected.size+' dipilih';$('clubCount').textContent=dbStats.detected.toLocaleString('id-ID');$('editableCount').textContent=dbStats.editable.toLocaleString('id-ID');$('readonlyCount').textContent=dbStats.readonly.toLocaleString('id-ID');$('changedCount').textContent=clubs.filter(changed).length.toLocaleString('id-ID');
+ $('allBox').checked=rows.some(r=>r.editable)&&rows.filter(r=>r.editable).every(r=>selected.has(r.uid));
+ $('bulkPanel').classList.toggle('hidden',!selected.size);
+}
+function refreshSwapOptions(){
+ $('swapPanel').classList.toggle('hidden',!clubs.length);renderSwapSearch();updateSwapPreview();
+}
+function renderSwapSearch(){
+ const q=$('swapSearch').value.trim().toLowerCase(),box=$('swapResults'),chosen=clubs.find(r=>r.uid===swapTargetUid&&r.editable);
+ $('swapChosen').classList.toggle('hidden',!chosen);
+ $('swapChosen').innerHTML=chosen?`Dipilih: <strong>${esc(chosen.strings[0]||'(tanpa nama)')}</strong> · League ${chosen.league} (${hx(chosen.league)})`:'';
+ if(!q){box.classList.add('hidden');box.innerHTML='';return}
+ const matches=clubs.filter(r=>r.editable&&(!current||r.uid!==current.uid)&&((r.strings.join(' ')+' '+r.uid).toLowerCase().includes(q))).slice(0,20);
+ box.innerHTML=matches.length?matches.map(r=>`<button type="button" class="swapresult" data-swap-uid="${r.uid}"><strong>${esc(r.strings[0]||'(tanpa nama)')}</strong><br><span class="muted small">${esc(r.strings[1]||'')} · UID ${r.uid} · Base ${r.base} · Nation ${r.nation} · League ${r.league}</span></button>`).join(''):'<div class="small muted" style="padding:10px">Klub tidak ditemukan. Coba kata kunci lain.</div>';
+ box.classList.remove('hidden');
+}
+function updateSwapPreview(){
+ const target=clubs.find(r=>r.uid===swapTargetUid),btn=$('swapLeagueBtn');
+ btn.disabled=!current||!target;
+ $('swapPreview').textContent=!current?'Klik klub yang dapat diedit pada tabel untuk memulai pertukaran.':!target?`Klub pertama: ${current.strings[0]||current.uid} · Base ${current.base} · League ${current.league}. Cari klub kedua di atas.`:`${current.strings[0]||current.uid}: Base ${current.base} / League ${current.league} ⇄ ${target.strings[0]||target.uid}: Base ${target.base} / League ${target.league}. Nation ID masing-masing klub tetap.`;
+}
+function loadEdit(r){if(!r||!r.editable){showToast('Record terdeteksi, tetapi field belum tervalidasi. Record ini hanya bisa dibaca.');return}current=r;refreshSwapOptions();$('editPanel').classList.remove('hidden');$('editTitle').textContent=r.strings[0]||'Club '+r.uid;$('editMeta').textContent=`${r.strings[1]||''} · UID ${r.uid} · ${r.strings.length} name/code fields · League ID ${r.league}`;$('clubGender').textContent='Gender klub: '+r.gender;$('editOffset').textContent='RECORD '+r.offset.toString(16).toUpperCase()+' · FIELD '+r.field.toString(16).toUpperCase();
+ $('fBase').value=NATION_NAMES[String(r.base)]||String(r.base);$('fNation').value=NATION_NAMES[String(r.nation)]||String(r.nation);$('fTraining').value=r.training;$('fYouth').value=r.youth;$('fReputation').value=r.reputationValid?r.reputation:'';$('fReputation').disabled=!r.reputationValid;$('hReputation').textContent=r.reputationValid?`Peringkat terakhir: ${r.lastPosition} · Reputasi: ${r.reputation} · offset +0x${(r.field+249).toString(16).toUpperCase()}`:`Data peringkat/reputasi belum tervalidasi (peringkat mentah ${r.lastPosition}, reputasi mentah ${r.reputation}). Tidak aman diedit.`;
+ if(r.status===0){$('fStatus').innerHTML='<option value="0" disabled>Status 0 · Terkunci</option><option value="1">Professional</option><option value="2">Semi-professional</option><option value="3">Amateur</option>';$('fStatus').value='0';$('fStatus').disabled=true;}
+ else{$('fStatus').innerHTML='<option value="1">Professional</option><option value="2">Semi-professional</option><option value="3">Amateur</option>';$('fStatus').disabled=false;$('fStatus').value=String(r.status);}
+ $('hBase').textContent=`${nationName(r.base)} · ID ${r.base} · Hex ${nationHex(r.base)} · offset club.dat +0x${r.field.toString(16).toUpperCase()}`;$('hNation').textContent=`${nationName(r.nation)} · ID desimal ${r.nation} · Hex ${nationHex(r.nation)} · offset +0x${(r.field+2).toString(16).toUpperCase()}`;previewChanges();updateAlwaysUI();
+}
+function applyToRecord(r,v){put16(bytes,r.field,v.base);put16(bytes,r.field+2,v.nation);bytes[r.field+148]=v.status;bytes[r.field+149]=v.training;bytes[r.field+150]=v.youth;put16(bytes,r.field+158,v.league);if(r.reputationValid)put16(bytes,r.field+249,v.reputation);Object.assign(r,v)}
+function validate(v){const rawInt=id=>{const x=$(id).value.trim();return x!==''&&/^-?\d+$/.test(x)};const trainingOK=rawInt('fTraining')&&Number.isInteger(v.training)&&v.training>=1&&v.training<=20;const youthOK=rawInt('fYouth')&&Number.isInteger(v.youth)&&v.youth>=1&&v.youth<=20;const reputationOK=!current?.reputationValid||(rawInt('fReputation')&&Number.isInteger(v.reputation)&&v.reputation>=0&&v.reputation<=10000);return Number.isInteger(v.base)&&v.base>=0&&v.base<=255&&Number.isInteger(v.nation)&&v.nation>=0&&v.nation<=255&&Number.isInteger(v.league)&&((v.league>=0&&v.league<=2000)||v.league===65535)&&trainingOK&&youthOK&&Number.isInteger(v.status)&&((v.status>=1&&v.status<=3)||(current?.status===0&&v.status===0))&&reputationOK}
+function parseAlwaysFile(buf,label){
+ const a=new Uint8Array(buf);if(a.length<16)throw new Error(label+': file terlalu pendek.');
+ const count=u32(a,8);if(count>2000000||16+count*4!==a.length)throw new Error(label+': struktur/count tidak cocok (header '+count+', ukuran '+a.length+').');
+ const ids=new Set();for(let p=16;p<a.length;p+=4)ids.add(u32(a,p));
+ return {bytes:a,ids,count};
+}
+function encodeAlwaysFile(state){
+ const ids=[...state.ids].sort((a,b)=>a-b),out=new Uint8Array(16+ids.length*4);out.set(state.bytes.subarray(0,16),0);out[8]=ids.length&255;out[9]=(ids.length>>>8)&255;out[10]=(ids.length>>>16)&255;out[11]=(ids.length>>>24)&255;
+ let p=16;for(const id of ids){out[p]=id&255;out[p+1]=(id>>>8)&255;out[p+2]=(id>>>16)&255;out[p+3]=(id>>>24)&255;p+=4;}state.bytes=out;state.count=ids.length;
+}
+function alwaysReady(){return !!(alwaysMale&&alwaysFemale)}
+function genderFile(r){return r?.gender==='Female'?alwaysFemale:alwaysMale}
+function alwaysEnabled(uid){if(!alwaysReady()||!current)return false;const file=genderFile(current);return file.ids.has(uid)}
+function updateAlwaysUI(){
+ const ready=alwaysReady();
+ $('alwaysStatus').textContent=ready?`Male: ${alwaysMale.ids.size.toLocaleString('id-ID')} UID · Female: ${alwaysFemale.ids.size.toLocaleString('id-ID')} UID`:'Pilih ketiga file database sekaligus atau pastikan dua file Always Load sudah terbaca.';
+ $('downloadMaleBtn').disabled=!alwaysMale;$('downloadFemaleBtn').disabled=!alwaysFemale;
+ const toggle=$('alwaysToggle'),file=current?genderFile(current):null,on=!!(current&&file?.ids.has(current.uid));
+ toggle.disabled=!ready||!current?.editable;toggle.classList.toggle('on',on);$('alwaysToggleText').textContent=on?'ON':'OFF';
+ $('alwaysInfo').textContent=!ready?'Pilih kedua file Always Load terlebih dahulu.':!current?'Pilih klub untuk melihat status Always Load.':on?`UID terdaftar di file ${current.gender}.`:`UID belum terdaftar di file ${current.gender}.`;
+}
+function setAlways(uid,on){if(!alwaysReady()||!current)throw new Error('Pilih club.dat dan kedua file Always Load terlebih dahulu.');const target=genderFile(current),other=current.gender==='Female'?alwaysMale:alwaysFemale;if(on){other.ids.delete(uid);target.ids.add(uid)}else{target.ids.delete(uid)}encodeAlwaysFile(target);if(on)encodeAlwaysFile(other);updateAlwaysUI();}
+function downloadBytes(data,name){const blob=new Blob([data],{type:'application/octet-stream'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+const fieldLabels={base:'Base ID',nation:'Nation ID',league:'League ID',training:'Training Facilities',youth:'Youth Facilities',status:'Status klub',reputation:'Reputasi klub'};
+function showToast(msg){const t=$('toast');t.textContent='✓ '+msg;t.classList.add('show');clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>t.classList.remove('show'),2600)}
+function valueText(k,v){if(k==='status')return statusName(v);if(k==='league'&&v===65535)return '65535 (FF FF)';return `${v} (${hx(v)})`}
+function formValues(){return {base:nationIdFromInput($('fBase').value),nation:nationIdFromInput($('fNation').value),league:current?.league??65535,training:+$('fTraining').value,youth:+$('fYouth').value,status:(current?.status===0?0:+$('fStatus').value),reputation:+$('fReputation').value}}
+function previewChanges(){if(!current)return;const v=formValues(),diff=['base','nation','training','youth','status','reputation'].filter(k=>!(k==='status'&&current.status===0)&&v[k]!==current[k]);$('previewRows').innerHTML=diff.length?diff.map(k=>`<div class="diffrow"><span>${fieldLabels[k]}</span><span><span class="oldval">${valueText(k,current[k])}</span> → <span class="newval">${valueText(k,v[k])}</span></span></div>`).join(''):'<div class="emptydiff">Tidak ada perubahan. Nilai masih sama dengan data klub saat ini.</div>';}
+function addHistory(title,lines){history.unshift({title,lines,time:new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit',second:'2-digit'})});renderHistory()}
+function renderHistory(){const panel=$('historyPanel');panel.classList.toggle('hidden',history.length===0);$('historyRows').innerHTML=history.length?history.map(h=>`<div class="historyitem"><strong>${esc(h.title)} <span class="muted">· ${h.time}</span></strong>${h.lines.map(x=>`<div class="small muted">${esc(x)}</div>`).join('')}</div>`).join(''):'<div class="emptydiff">Belum ada perubahan.</div>'}
+$('openBtn').onclick=()=>$('fileInput').click();
+$('fileInput').onchange=async e=>{
+ const files=[...(e.target.files||[])];if(!files.length)return;
+ const find=(name)=>files.find(f=>f.name.toLowerCase()===name.toLowerCase());
+ const clubFile=find('club.dat'),maleFile=find('clubs_to_always_load_male.dat'),femaleFile=find('clubs_to_always_load_female.dat');
+ try{
+  if(clubFile){filename=clubFile.name; $('dbStatus').textContent='Membaca…';$('fileLabel').textContent=filename+' · '+(clubFile.size/1048576).toFixed(2)+' MB';const buf=await clubFile.arrayBuffer();bytes=new Uint8Array(buf);original=new Uint8Array(bytes);clubs=parseFile(bytes);selected.clear();current=null;swapTargetUid=null;history=[];renderHistory();$('fileSize').textContent=(bytes.length/1048576).toFixed(1)+' MB';$('dbStatus').textContent=dbStats.detected===dbStats.expected?'OK':'Cek jumlah';$('downloadBtn').disabled=!clubs.some(r=>r.editable);$('resetBtn').disabled=!clubs.length;$('listPanel').classList.toggle('hidden',!clubs.length);$('editPanel').classList.add('hidden');$('swapPanel').classList.toggle('hidden',!clubs.length);if(!clubs.length)throw new Error('Tidak ditemukan record yang cocok dengan penanda record DB 2708.');render();if(dbStats.detected!==dbStats.expected)showToast(`Peringatan: header ${dbStats.expected}, terdeteksi ${dbStats.detected}.`);}
+  if(maleFile){const parsed=parseAlwaysFile(await maleFile.arrayBuffer(),'clubs_to_always_load_male.dat');alwaysMale=parsed;originalAlwaysMale={bytes:new Uint8Array(parsed.bytes),ids:new Set(parsed.ids),count:parsed.count};maleName=maleFile.name;}
+  if(femaleFile){const parsed=parseAlwaysFile(await femaleFile.arrayBuffer(),'clubs_to_always_load_female.dat');alwaysFemale=parsed;originalAlwaysFemale={bytes:new Uint8Array(parsed.bytes),ids:new Set(parsed.ids),count:parsed.count};femaleName=femaleFile.name;}
+  $('uploadStatus').textContent=`Terbaca: ${clubFile?'club.dat ✓':'club.dat belum dipilih'} · ${maleFile?'Male ✓':'Male belum dipilih'} · ${femaleFile?'Female ✓':'Female belum dipilih'}`;
+  updateAlwaysUI();if(current)loadEdit(current);
+  if(clubFile)showToast(`Berhasil membaca ${dbStats.detected.toLocaleString('id-ID')} record klub.`);else showToast('File Always Load berhasil dibaca.');
+ }catch(err){$('dbStatus').textContent='Error';alert('Gagal membaca file: '+err.message)}
+ e.target.value='';
+};
+$('alwaysToggle').onclick=()=>{if(!current?.editable||!alwaysReady())return;const next=!alwaysEnabled(current.uid);try{setAlways(current.uid,next);addHistory('Always Load · '+(next?'ON':'OFF'),[`${current.strings[0]||current.uid} · UID ${current.uid} · ${current.gender}`,next?`UID ditambahkan hanya ke file ${current.gender}.`:`UID dihapus hanya dari file ${current.gender}.`]);updateAlwaysUI();showToast(next?`Always Load ON: masuk ke file ${current.gender}.`:`Always Load OFF: dihapus dari file ${current.gender}.`)}catch(err){alert(err.message)}};
+$('downloadMaleBtn').onclick=()=>{if(!alwaysMale)return;downloadBytes(alwaysMale.bytes,'clubs_to_always_load_male_edited.dat');showToast('File Always Load Male diunduh.')};
+$('downloadFemaleBtn').onclick=()=>{if(!alwaysFemale)return;downloadBytes(alwaysFemale.bytes,'clubs_to_always_load_female_edited.dat');showToast('File Always Load Female diunduh.')};
+
+$('clubRows').onclick=e=>{if(e.target.classList.contains('rowcheck'))return;const tr=e.target.closest('tr[data-uid]');if(!tr)return;const r=clubs.find(x=>x.uid===+tr.dataset.uid);if(r){if(!r.editable){showToast('Record ini terdeteksi, tetapi belum aman diedit.');return}loadEdit(r);render()}};
+$('clubRows').onchange=e=>{if(!e.target.classList.contains('rowcheck'))return;const id=+e.target.dataset.uid,r=clubs.find(x=>x.uid===id);if(!r?.editable){e.target.checked=false;return}e.target.checked?selected.add(id):selected.delete(id);render()};
+function updateFilterCount(){const n=['nationFilter','baseFilter','leagueFilter','statusFilter','genderFilter'].filter(id=>String($(id).value||'').trim()!=='').length;$('filterCount').textContent=n+' aktif'}
+['search','nationFilter','baseFilter','leagueFilter','statusFilter','genderFilter'].forEach(id=>{ $(id).addEventListener('input',()=>{render();updateFilterCount()}); $(id).addEventListener('change',()=>{render();updateFilterCount()}); });
+$('filterOpenBtn').onclick=()=>$('filterBackdrop').classList.remove('hidden');
+$('filterCloseBtn').onclick=()=>$('filterBackdrop').classList.add('hidden');
+$('filterApplyBtn').onclick=()=>$('filterBackdrop').classList.add('hidden');
+$('filterBackdrop').onclick=e=>{if(e.target===$('filterBackdrop'))$('filterBackdrop').classList.add('hidden')};
+$('filterResetBtn').onclick=()=>{['nationFilter','baseFilter','leagueFilter','statusFilter','genderFilter'].forEach(id=>$(id).value='');render();updateFilterCount()};
+updateFilterCount();
+$('allBox').onchange=()=>{filteredRows().slice(0,1200).filter(r=>r.editable).forEach(r=>$('allBox').checked?selected.add(r.uid):selected.delete(r.uid));render()};
+$('selectVisible').onclick=()=>{filteredRows().slice(0,1200).filter(r=>r.editable).forEach(r=>selected.add(r.uid));render()};$('clearSelection').onclick=()=>{selected.clear();render()};
+$('swapSearch').oninput=renderSwapSearch;
+$('swapResults').onclick=e=>{const b=e.target.closest('[data-swap-uid]');if(!b)return;swapTargetUid=+b.dataset.swapUid;$('swapSearch').value='';renderSwapSearch();updateSwapPreview()};
+$('clearSwapTarget').onclick=()=>{swapTargetUid=null;$('swapSearch').value='';renderSwapSearch();updateSwapPreview();$('swapSearch').focus()};
+$('swapLeagueBtn').onclick=()=>{
+ if(!current?.editable)return;const target=clubs.find(r=>r.uid===swapTargetUid&&r.editable);if(!target||target.uid===current.uid)return;
+ const aBase=current.base,bBase=target.base,aLeague=current.league,bLeague=target.league;
+ if(!confirm(`Tukar Base ID + League ID?\n\n${current.strings[0]||current.uid}:\nBase ${aBase} (${hx(aBase)}) → ${bBase} (${hx(bBase)})\nLeague ${aLeague} (${hx(aLeague)}) → ${bLeague} (${hx(bLeague)})\nNation ID tetap ${current.nation} (${hx(current.nation)}).\n\n${target.strings[0]||target.uid}:\nBase ${bBase} (${hx(bBase)}) → ${aBase} (${hx(aBase)})\nLeague ${bLeague} (${hx(bLeague)}) → ${aLeague} (${hx(aLeague)})\nNation ID tetap ${target.nation} (${hx(target.nation)}).\n\nFasilitas, status, dan field lainnya tetap.`))return;
+ put16(bytes,current.field,bBase);put16(bytes,target.field,aBase);
+ put16(bytes,current.field+158,bLeague);put16(bytes,target.field+158,aLeague);
+ current.base=bBase;target.base=aBase;current.league=bLeague;target.league=aLeague;
+ addHistory('Swap Base ID + League ID',[
+  `${current.strings[0]||current.uid}: Base ${valueText('base',aBase)} → ${valueText('base',bBase)}`,
+  `${current.strings[0]||current.uid}: League ${valueText('league',aLeague)} → ${valueText('league',bLeague)}`,
+  `${target.strings[0]||target.uid}: Base ${valueText('base',bBase)} → ${valueText('base',aBase)}`,
+  `${target.strings[0]||target.uid}: League ${valueText('league',bLeague)} → ${valueText('league',aLeague)}`,
+  'Nation ID kedua klub dipertahankan.'
+ ]);
+ render();loadEdit(current);swapTargetUid=target.uid;renderSwapSearch();updateSwapPreview();
+ showToast('Base ID + League ID berhasil ditukar; Nation ID tetap!');
+};
+['fBase','fNation','fTraining','fYouth','fStatus','fReputation'].forEach(id=>$(id).addEventListener('input',previewChanges));
+$('saveEdit').onclick=()=>{if(!current)return;const v=formValues();if(!validate(v)){const training=$('fTraining'),youth=$('fYouth'),rep=$('fReputation');if(!training.value.trim()||!Number.isInteger(Number(training.value))||Number(training.value)<1||Number(training.value)>20){training.setCustomValidity('Training Facilities wajib diisi dengan angka bulat 1–20.');training.reportValidity();training.setCustomValidity('');return}if(!youth.value.trim()||!Number.isInteger(Number(youth.value))||Number(youth.value)<1||Number(youth.value)>20){youth.setCustomValidity('Youth Facilities wajib diisi dengan angka bulat 1–20.');youth.reportValidity();youth.setCustomValidity('');return}if(current.reputationValid&&(!rep.value.trim()||!Number.isInteger(Number(rep.value))||Number(rep.value)<0||Number(rep.value)>10000)){rep.setCustomValidity('Reputasi wajib diisi dengan angka bulat 0–10.000.');rep.reportValidity();rep.setCustomValidity('');return}alert('Nama negara Base ID / Nation ID harus dipilih dari saran (atau masukkan ID 0–255); status klub 1–3.');return}const diffs=['base','nation','training','youth','status','reputation'].filter(k=>!(k==='reputation'&&!current.reputationValid)&&v[k]!==current[k]);if(!diffs.length){showToast('Tidak ada perubahan untuk diterapkan.');return}const lines=diffs.map(k=>`${fieldLabels[k]}: ${valueText(k,current[k])} → ${valueText(k,v[k])}`);applyToRecord(current,v);addHistory(current.strings[0]||'Klub '+current.uid,lines);render();loadEdit(current);showToast(`${diffs.length} perubahan klub berhasil diterapkan!`)};
+$('copyUid').onclick=async()=>{if(!current)return;try{await navigator.clipboard.writeText(String(current.uid));$('copyUid').textContent='Tersalin!';setTimeout(()=>$('copyUid').textContent='Salin UID',1000)}catch{alert('UID klub: '+current.uid)}};
+$('applyBulk').onclick=()=>{const field=$('bulkField').value,val=+$('bulkValue').value;if(!Number.isInteger(val)){alert('Masukkan angka bulat.');return}const cfg={training:[1,20],youth:[1,20],base:[0,255],nation:[0,255],status:[1,3]}[field];if(val<cfg[0]||val>cfg[1]){alert(`Nilai ${field} harus ${cfg[0]}–${cfg[1]}.`);return}const affected=[];for(const id of selected){const r=clubs.find(x=>x.uid===id);if(!r?.editable||r[field]===val||(field==='status'&&r.status===0))continue;affected.push(r.strings[0]||'UID '+r.uid);const v={base:r.base,nation:r.nation,league:r.league,training:r.training,youth:r.youth,status:r.status,reputation:r.reputation};v[field]=val;applyToRecord(r,v)}if(affected.length)addHistory(`Edit massal · ${fieldLabels[field]}`, [`${affected.length} klub: ${affected.slice(0,8).join(', ')}${affected.length>8?' dan lainnya':''}`,`Nilai baru: ${valueText(field,val)}`]);render();if(current)loadEdit(current);showToast(`${fieldLabels[field]} berhasil diterapkan ke ${affected.length} klub.`)};
+$('downloadBtn').onclick=()=>{if(!bytes)return;const blob=new Blob([bytes],{type:'application/octet-stream'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='club.dat';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)};
+$('clearHistory').onclick=()=>{history=[];renderHistory();showToast('Riwayat sesi dibersihkan.')};
+$('resetBtn').onclick=()=>{if(!original||!confirm('Batalkan seluruh perubahan dan kembalikan ke file yang dibuka?'))return;bytes=new Uint8Array(original);clubs=parseFile(bytes);if(originalAlwaysMale){alwaysMale={bytes:new Uint8Array(originalAlwaysMale.bytes),ids:new Set(originalAlwaysMale.ids),count:originalAlwaysMale.count}}if(originalAlwaysFemale){alwaysFemale={bytes:new Uint8Array(originalAlwaysFemale.bytes),ids:new Set(originalAlwaysFemale.ids),count:originalAlwaysFemale.count}}selected.clear();current=null;history=[];renderHistory();history=[];renderHistory();$('editPanel').classList.add('hidden');$('swapPanel').classList.remove('hidden');updateAlwaysUI();swapTargetUid=null;$('swapSearch').value='';refreshSwapOptions();render()};
+})();
+</script></body></html>
